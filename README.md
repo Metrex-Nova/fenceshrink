@@ -1,6 +1,21 @@
-# FenceShrink
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+    <img src="docs/logo-light.svg" alt="FenceShrink" width="440">
+  </picture>
+</h1>
 
-FenceShrink removes neurons from a ReLU controller without changing its behaviour.
+<p align="center">Remove neurons from a ReLU controller without changing its behaviour inside the safe region.</p>
+
+<p align="center">
+  <a href="#results">Results</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="#method">Method</a> ·
+  <a href="#limits">Limits</a>
+</p>
+
+---
 
 A controlled system that is safe stays inside some region of its state space. We call that region the fence. Many neurons only switch outside it, so they can be deleted or merged. Inside the fence the small network and the original give the same output, and a safety proof for either one covers the other.
 
