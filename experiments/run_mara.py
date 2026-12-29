@@ -7,6 +7,6 @@ def job(a):
         v,t,n,m=full_check(N[k],p,R,120); o.update({k+"_verdict":v,k+"_s":t,k+"_queries":n}); 
     o["queries"]=m; open(W+"/mara.jsonl","a").write(json.dumps(o,default=float)+"\n")
 if __name__=="__main__":
-    SY=("pendulum","cruise","lane","drone","pitch","cartpole")
+    SY=("pendulum","cruise","lane","drone","pitch")
     J=[(nm,64,s) for s in range(100,110) for nm in SY[:5]]+[(nm,128,s) for s in range(100,105) for nm in SY[:5]]
     with get_context("spawn").Pool(2) as q: list(q.imap_unordered(job,J,chunksize=1))

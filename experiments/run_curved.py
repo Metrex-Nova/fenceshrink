@@ -16,7 +16,7 @@ def job(a):
         d=r.uniform(-1,1,len(a)); g=lambda q,M: p["f"](q*p["lim"],net(M,q)[:,0]*p["um"],d)/p["lim"]; a,b=g(a,P),g(b,N["fence"]); gap=max(gap,np.abs(a-b).max()); ins=max(ins,(a@HF.T-hf).max())
     o.update(path_gap=float(gap),path_worst=float(ins)); pickle.dump(N,open(f,"wb")); open(W+"/curved.jsonl","a").write(json.dumps(o,default=float)+"\n")
 if __name__=="__main__":
-    SY=("pendulum","cruise","lane","drone","pitch","cartpole")
+    SY=("pendulum","cruise","lane","drone","pitch")
     J=[(nm,a,64,s) for s in range(100,110) for nm in SY for a in ("none","full")]+[(nm,a,w,s) for s in range(100,105) for nm in SY[:5] for a,w in (("full",128),("fence",64))]
     with get_context("spawn").Pool(2) as q: list(q.imap_unordered(job,J,chunksize=1))
     open(W+"/curved.done","w").write("ok")

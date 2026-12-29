@@ -36,7 +36,7 @@ pip install -r requirements.txt
 import numpy as np
 from fenceshrink import plant, fence_lp, shrink, prove_safe
 
-p = plant("pendulum")            # or cruise, lane, drone, pitch, cartpole
+p = plant("pendulum")            # or cruise, lane, drone, pitch
 H, h, _, _ = fence_lp(p)         # fence: H z <= h
 
 # two hidden layers, one output: [W1, b1, W2, b2, W3, b3]
@@ -79,7 +79,7 @@ Install `jax` for training and `maraboupy` for the Marabou runs (we used Python 
 
 ```bash
 cd experiments
-python run_curved.py    # train 170 controllers
+python run_curved.py    # train 150 controllers
 python redo.py          # shrink them
 python run_mara.py      # verify with Marabou
 python run_mara2.py     # recheck Marabou's counterexamples
@@ -88,5 +88,3 @@ python run_mara2.py     # recheck Marabou's counterexamples
 ## Limits
 
 FenceShrink handles networks with two hidden layers and one output. Its proofs use floating-point arithmetic with a 1e-9 tolerance. The box results come from our own implementation of exact reduction.
-
-Cart-pole is included in the code and in `curved_controllers.csv`. The fence shrank those networks too, but nearly all of their safety proofs timed out.

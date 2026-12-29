@@ -16,7 +16,6 @@ def learn(p,REG,w,seed,arm="none",reg=0.,steps=3000,bs=256,T=40,lr0=2e-3,fuel=.3
     def net_(P,z):
         a=z@P[0].T+P[1]; b=jax.nn.relu(a)@P[2].T+P[3]; return (jax.nn.relu(b)@P[4].T+P[5])[:,0],a,b
     q=jnp.array([1.]+[.2]*(n-1))
-    if p["name"]=="cartpole": q=jnp.array([1.,.1,1.,.1])
     if p["name"]=="pitch": q=jnp.array([.1,.2,1.])
     def warm(P,z): return ((net_(P,z)[0]-z@K)**2).mean()
     def loss(P,z,zr,d,k):
@@ -42,7 +41,7 @@ def learn(p,REG,w,seed,arm="none",reg=0.,steps=3000,bs=256,T=40,lr0=2e-3,fuel=.3
         P,m,v=upd(P,m,v,float(t),z,zr,d,reg*min(1,t/(steps*.5)),t<=200)
     return [np.array(x) for x in P]
 def cost(P,p,REG,q0=None,T=300,fuel=.3):
-    n=p["n"]; x=sample(*REG["fence"],1000,np.random.default_rng(77)); q=np.array({"cartpole":[1.,.1,1.,.1],"pitch":[.1,.2,1.]}.get(p["name"],[1.]+[.2]*(n-1))); r=np.random.default_rng(78); c=0; out=0
+    n=p["n"]; x=sample(*REG["fence"],1000,np.random.default_rng(77)); q=np.array({"pitch":[.1,.2,1.]}.get(p["name"],[1.]+[.2]*(n-1))); r=np.random.default_rng(78); c=0; out=0
     for _ in range(T):
         u=net(P,x)[:,0] if P is not None else x@p["K"]; c+=((x**2)@q+fuel*np.abs(u)).mean(); x=p["f"](x*p["lim"],u*p["um"],r.uniform(-1,1,len(x)))/p["lim"]; out=max(out,(x@REG["fence"][0].T-REG["fence"][1]).max())
     return c/T,out

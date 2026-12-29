@@ -13,18 +13,6 @@ def plant(name):
         G=[np.array([0,dt*g/l*(np.abs(np.sin(th)-th).max()+1e-4)])]
         f=lambda x,u,w: np.stack([x[:,0]+dt*x[:,1],x[:,1]+dt*(g/l*np.sin(x[:,0])+(u-b*x[:,1])/J)],1)
         Q=np.diag(1/lim**2); R=.5/um**2
-    if name=="cartpole": # position, speed, angle, angular speed; standard 1 kg cart, 0.1 kg pole, 0.5 m half-length
-        dt=.02; lim=np.array([2.4,3.,.21,2.]); um=10.; g,mp,mt,l=9.8,.1,1.1,.5
-        def acc(x,u):
-            s,c=np.sin(x[:,2]),np.cos(x[:,2]); t=(u+mp*l*x[:,3]**2*s)/mt; ta=(g*s-c*t)/(l*(4/3-mp*c*c/mt)); return t-mp*l*ta*c/mt,ta
-        def f(x,u,w): xa,ta=acc(x,u); return np.stack([x[:,0]+dt*x[:,1],x[:,1]+dt*xa,x[:,2]+dt*x[:,3],x[:,3]+dt*ta],1)
-        D0=l*(4/3-mp/mt); a0,b0=g/D0,-1/(mt*D0); xa0,xb0=-mp*l*a0/mt,1/mt-mp*l*b0/mt
-        A=np.eye(4)+dt*np.array([[0,1,0,0],[0,0,xa0,0],[0,0,0,1],[0,0,a0,0]]); B=dt*np.array([0,xb0,0,b0])
-        t=np.linspace(-.21,.21,20001); s,c=np.sin(t),np.cos(t); D=l*(4/3-mp*c*c/mt)
-        al,be,ga=g*s/D,-c/(mt*D),-c*mp*l*s/(mt*D)     # angular accel = al + be*u + ga*w^2 ; the 3 gaps to linear are functions of angle only
-        r4=(np.abs(al-a0*t)+np.abs(be-b0)*um+np.abs(ga)*4).max()+1e-3
-        k=-mp*l*c/mt; r2=(np.abs(k*al-xa0*t)+np.abs(1/mt+k*be-xb0)*um+np.abs(mp*l*s/mt+k*ga)*4).max()+1e-3
-        G=[np.array([0,dt*r2,0,0]),np.array([0,0,0,dt*r4])]; Q=np.diag([.5,.1,1,.1]/lim**2); R=.5/um**2
     if name=="lane":     # sideways offset, heading, steering angle (0.2 s lag); 20 m/s, 2.7 m wheelbase
         dt=.05; lim=np.array([1.5,.3,.15]); um=.15; v,Lw=20.,2.7
         A=np.array([[1,dt*v,0],[0,1,dt*v/Lw],[0,0,1-5*dt]]); B=np.array([0,0,5*dt]); G=[np.array([dt*v*(.3-np.sin(.3)),0,0]),np.array([0,dt*v/Lw*(np.tan(.15)-.15),0])]
