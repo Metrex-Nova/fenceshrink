@@ -1,0 +1,15 @@
+{"system": "pendulum", "seed": 201, "orig300": true, "orig300_s": 1.053356647491455, "fence300": true}
+{"system": "pendulum", "seed": 200, "orig300": true, "orig300_s": 1.0802290439605713, "fence300": true}
+{"system": "pendulum", "seed": 202, "orig300": true, "orig300_s": 1.1082878112792969, "fence300": true}
+{"system": "cruise", "seed": 201, "orig300": true, "orig300_s": 222.21102905273438, "fence300": true}
+{"system": "cruise", "seed": 200, "orig300": true, "orig300_s": 249.9481644630432, "fence300": true}
+{"system": "cruise", "seed": 202, "orig300": null, "orig300_s": 301.73861861228943, "fence300": true}
+{"system": "lane", "seed": 200, "orig300": null, "orig300_s": 302.6042377948761, "fence300": true}
+{"system": "lane", "seed": 201, "orig300": true, "orig300_s": 274.507435798645, "fence300": true}
+{"system": "lane", "seed": 202, "orig300": true, "orig300_s": 280.08956813812256, "fence300": true}
+{"system": "drone", "seed": 200, "orig300": true, "orig300_s": 274.54424381256104, "fence300": true}
+{"system": "drone", "seed": 201, "orig300": false, "orig300_s": 277.7742085456848, "fence300": false, "orig_excess": 2.7126041018399327e-05, "orig_u": 0.1727875830727194, "full_excess": 2.712604101851035e-05, "full_u": 0.17278758307271858, "fence_excess": 2.712604101806626e-05, "fence_u": 0.17278758307272568, "witness": [-0.99951171875, 0.0771484375, 0.9970703125], "fence_slack_at_witness": 0.00010492717352317271, "real_step_excess": 2.7126041018621372e-05}
+{"system": "drone", "seed": 202, "orig300": null, "orig300_s": 300.1852173805237, "fence300": false, "orig_excess": 2.2047117024359686e-05, "orig_u": 0.17438869533425883, "full_excess": 2.2047117024470708e-05, "full_u": 0.17438869533425816, "fence_excess": 2.2047117024470708e-05, "fence_u": 0.17438869533425816, "witness": [-0.99957275390625, 0.0765380859375, 0.9998779296875], "fence_slack_at_witness": 3.4408863992752003e-05, "real_step_excess": 2.204711702458173e-05}
+{"system": "pitch", "seed": 200, "orig300": null, "orig300_s": 300.3271825313568, "fence300": true}
+{"system": "pitch", "seed": 201, "orig300": null, "orig300_s": 302.15947818756104, "fence300": false, "orig_excess": 4.581997089525558e-07, "orig_u": 0.8246790218020184, "full_excess": 4.581997089525558e-07, "full_u": 0.8246790218020177, "fence_excess": 4.581997090635781e-07, "fence_u": 0.8246790218020195, "witness": [0.055419921875, 0.384521484375, -0.99658203125], "fence_slack_at_witness": 1.1502376618954813e-06, "real_step_excess": 4.581997090635781e-07}
+{"system": "pitch", "seed": 202, "orig300": null, "orig300_s": 300.1937937736511, "fence300": true}

@@ -37,6 +37,35 @@ Ten networks per problem, 2 × 64 neurons, trained with a ReLU stability penalty
 
 Across all 150 controllers on these problems, the fence always gave the smaller network. Three of the ten drone controllers are unsafe, and Marabou found a counterexample for each.
 
+### Larger networks (2 × 512)
+
+Fifteen controllers, three per problem, 1,024 neurons each. The fence leaves 8 to 10% of the neurons. Shrinking on the operating box leaves 28 to 44%. The table counts networks proven safe or shown unsafe.
+
+| Network | Our prover | Marabou |
+|---|---|---|
+| Original, 300 s limit | 9 of 15 | 5 of 15 |
+| Shrunk on box, 60 s limit | 13 of 15 | 11 of 15 |
+| Shrunk on box, 300 s limit | not run | 15 of 15 |
+| Shrunk on fence, 60 s limit | 15 of 15 | 15 of 15 |
+
+Shrinking time is outside these limits. It took 3 to 20 s on the fence and 11 to 231 s on the box. The original networks got 300 s, which is more than shrinking plus 60 s. Marabou needed at most 18 s for each fence-shrunk network.
+
+Twelve controllers are safe and three are unsafe. Each counterexample also breaks the original network. The violations are tiny, at most 0.000027 in scaled units. Pendulum does not need shrinking: our prover settles its original networks in about 1 s.
+
+### Public benchmarks
+
+Published ReLU networks from [ReachNN](https://github.com/JmfanBU/ReachNNStar) (B1 to B4) and the [ARCH-COMP single pendulum](https://github.com/amaleki2/benchmark_closedloop_verification). Here "box" means the tightest box around the fence.
+
+| Benchmark | Neurons | Left (box) | Left (fence) |
+|---|---|---|---|
+| Pendulum | 50 | 48 | 36 |
+| B1 | 40 | 4 | 4 |
+| B2 | 40 | 23 | 14 |
+| B3 | 40 | 16 | 16 |
+| B4 | 40 | 4 | 4 |
+
+To find a fence, we grow a many-sided shape around the published start set and simulated paths until every sampled next state stays inside. Interval and Taylor bounds then prove it. For B3 the shape is centred on the resting state and given a minimum size. Both the original and the shrunk networks are proven safe with our own prover. Marabou was not used because these systems are nonlinear.
+
 ## Install
 
 ```bash
@@ -86,7 +115,7 @@ For each first-layer neuron, two linear programs give the range of its input ove
 - `fenceshrink/`: the tool
 - `tests/`: compares shrunk networks with the originals
 - `experiments/`: training, shrinking and verification scripts
-- `experiments/results/`: result tables and all trained networks (pickle files)
+- `experiments/results/`: result tables, trained networks and public benchmark fences (pickle files)
 
 ## Running the experiments
 
@@ -98,6 +127,22 @@ python run_curved.py    # train 150 controllers
 python redo.py          # shrink them
 python run_mara.py      # verify with Marabou
 python run_mara2.py     # recheck Marabou's counterexamples
+```
+
+For the 2 × 512 networks:
+
+```bash
+python run_wide.py        # train, shrink and prove
+python run_wide_fair.py   # originals with 300 s, counterexample check
+python run_wide_mara.py   # verify with Marabou
+```
+
+For the public benchmarks, install `sympy` and clone the two benchmark repositories:
+
+```bash
+git clone https://github.com/JmfanBU/ReachNNStar ext-data/ReachNNStar
+git clone https://github.com/amaleki2/benchmark_closedloop_verification ext-data/benchmark_closedloop_verification
+python run_public.py
 ```
 
 ## Limits
